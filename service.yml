@@ -1,0 +1,9 @@
+---
+# Deploy bundle for the bumbleflies sites (pinned in cda/servyy-container).
+# One compose, four images: web (this repo), bnb, edu, live (sibling repos).
+compose:
+  pull: missing
+env:
+  - {src: env/bnb.env.j2, dest: bnb.env}
+  - {src: env/live.env.j2, dest: live.env}
+requires_networks: [proxy]
