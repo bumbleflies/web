@@ -20,6 +20,10 @@ on:
       - '*'
   workflow_dispatch:
 
+# Least privilege by default; jobs opt into the extra scopes they need.
+permissions:
+  contents: read
+
 # Per-ref group: pushes to master still serialize (one group for
 # refs/heads/master), while PR runs no longer queue behind each other now that
 # the workflow runs on every PR instead of a path-filtered subset.
